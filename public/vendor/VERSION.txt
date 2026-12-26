@@ -1,0 +1,1 @@
+twilio.min.js is @twilio/voice-sdk 2.19.2 (dist/twilio.min.js, unmodified; licence in twilio-voice-sdk.LICENSE.md, full Apache text in APACHE-2.0.txt); ring.wav and silence.wav were generated for this project.

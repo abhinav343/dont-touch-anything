@@ -1,0 +1,24 @@
+{
+  "name": "dont-touch-anything",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/voice", "/voice/*", "/relay/*", "/api/*", "/watch/*"]
+  },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CALL_ROOM", "class_name": "CallRoom" },
+      { "name": "LEDGER", "class_name": "Ledger" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CallRoom", "Ledger"] }],
+  "vars": {
+    "MODEL": "@cf/zai-org/glm-4.7-flash",
+    "BUDGET_USD": "20",
+    "LINE_OPEN": "true"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Touch Anything: a phone game about shouting stop in time</title>
+<meta name="description" content="Ring Wren, a nervous trainee alone in a flooding dam control room. You can't see the panel. Wren can.">
+<meta name="theme-color" content="#08154a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308154a'/%3E%3Cpath d='M0 20q8-6 16 0t16 0v12H0z' fill='%2300c2d1'/%3E%3Ccircle cx='16' cy='11' r='7' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script src="/vendor/twilio.min.js" defer></script>
+<script src="/app.js" type="module"></script>
+</head>
+<body data-view="home" data-state="idle">
+<main class="poster">
+  <h1 class="sr-only">Don't Touch Anything</h1>
+
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="layer dry" id="dry">
+      <svg class="title" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid meet" focusable="false">
+        <text x="0" y="178" textLength="600" lengthAdjust="spacingAndGlyphs" font-size="210">DON’T</text>
+        <text x="0" y="362" textLength="600" lengthAdjust="spacingAndGlyphs" font-size="210">TOUCH</text>
+        <text x="0" y="530" textLength="600" lengthAdjust="spacingAndGlyphs" font-size="180" class="accent">ANYTHING</text>
+      </svg>
+      <svg class="prop" viewBox="0 0 300 230" preserveAspectRatio="xMidYMax meet" focusable="false">
+        <g class="target target-button">
+          <path class="metal" d="M62 230l18-62h140l18 62z"/>
+          <ellipse class="metal-top" cx="150" cy="168" rx="70" ry="17"/>
+          <path class="red" d="M98 164v-14c0-22 24-36 52-36s52 14 52 36v14c-10 14-94 14-104 0z"/>
+          <path class="shine" d="M112 142c6-13 20-19 34-19" fill="none"/>
+        </g>
+        <g class="target target-wheel">
+          <path class="metal" d="M136 170h28v60h-28z"/>
+          <g class="spin">
+            <circle class="rim" cx="150" cy="162" r="52"/>
+            <path class="spokes" d="M150 110v104M105 136l90 52M105 188l90-52"/>
+            <circle class="hub" cx="150" cy="162" r="15"/>
+          </g>
+        </g>
+        <g class="target target-breaker">
+          <path class="metal" d="M92 118h116v112H92z"/>
+          <path class="slot" d="M138 136h24v76h-24z"/>
+          <path class="red lever" d="M126 138h48v26h-48z"/>
+          <text class="num" x="104" y="216">3</text>
+        </g>
+        <g class="hand">
+          <path class="sleeve" d="M126-700h52l-4 690h-46z"/>
+          <path class="cuff" d="M124-14h54v22h-54z"/>
+          <path class="skin" d="M128 8h48l8 30c3 12-2 22-8 24l-2 34c-1 9-13 9-14 0l-2-26-2 40c-1 10-15 10-15 0v-40l-3 30c-1 9-14 8-14-1l1-40-12 16c-6 8-17 0-12-9z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="layer wet" id="wet"></div>
+    <div class="gauge">
+      <span style="--at:100">100 flood</span><span style="--at:90">90</span><span style="--at:80">80</span><span style="--at:70">70</span><span style="--at:60">60</span>
+    </div>
+    <p class="stamp"></p>
+  </div>
+
+  <div class="desk">
+    <div class="desk-scroll" id="desk-scroll">
+      <section class="intro" id="intro">
+        <p class="lede">Wren is alone on nights at a small dam, and the water is rising.</p>
+        <p>You can’t see the panel. Wren can, and thinks you’re the engineer. If Wren’s hand goes for the wrong thing, shout “stop” in time and it never happened.</p>
+      </section>
+
+      <div class="status" role="status">
+        <h2 id="status-title" hidden></h2>
+        <p id="status-text" hidden></p>
+      </div>
+
+      <p class="water-note" id="water-note" hidden><span id="water-text"></span></p>
+
+      <ol class="log" id="log" aria-label="What’s been said" tabindex="0" hidden></ol>
+
+      <div class="start" id="start">
+        <button type="button" class="call" id="call">Call Wren</button>
+        <button type="button" id="recheck" hidden>Check the line again</button>
+        <p class="notice">Wren is an AI character. The call is transcribed. No audio is recorded.</p>
+        <p class="phone" id="phone" hidden>Or ring <a id="phone-link"></a> from any phone. On the keypad, <kbd>#</kbd> means stop and <kbd>*</kbd> says it again.</p>
+      </div>
+    </div>
+
+    <div class="controls" id="controls" role="group" aria-label="Call controls" hidden>
+      <button type="button" class="stop" id="stop">Stop!</button>
+      <button type="button" id="again">Say that again</button>
+      <button type="button" id="mute" aria-pressed="false">Mute</button>
+      <button type="button" id="hangup">Hang up</button>
+    </div>
+  </div>
+
+  <p class="sr-only" id="announce" aria-live="polite"></p>
+  <noscript><p class="noscript">Calling from this page needs JavaScript.</p></noscript>
+</main>
+</body>
+</html>
